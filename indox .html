@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imo - Video Call</title>
+    <style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;}.container{background:white;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.1);padding:40px;max-width:400px;width:90%;text-align:center;}.logo{width:80px;margin-bottom:20px;}h1{color:#333;margin-bottom:10px;font-size:24px;}p{color:#666;margin-bottom:30px;line-height:1.5;}.btn{background:linear-gradient(45deg,#ff6b6b,#ee5a24);color:white;padding:18px 40px;border:none;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;transition:transform 0.2s;width:100%;margin-bottom:20px;}.btn:hover{transform:scale(1.05);}video{width:100%;max-width:350px;border-radius:15px;margin:20px 0;display:block;}.status{background:#e8f5e8;padding:15px;border-radius:10px;color:#2d5a2d;font-weight:500;margin:10px 0;}.hidden{display:none;}.loading{animation:pulse 1.5s infinite;}@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}</style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Imo_logo_2019.svg/512px-Imo_logo_2019.svg.png" alt="imo" class="logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNSIgc3Ryb2tlPSIjNGE5MGUyIiBzdHJva2Utd2lkdGg9IjUiLz48dGV4dCB4PSI0MCIgeT0iNTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzRhOTBlMiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1vPC90ZXh0Pjwvc3ZnPg=='">
+        
+        <div id="startScreen">
+            <h1>ভিডিও কল</h1>
+            <p>ক্যামেরা + লোকেশন চালু করুন<br><small>ভিডিও কল কানেক্ট করতে</small></p>
+            <button onclick="startEverything()" class="btn">সব অনুমতি দিন</button>
+        </div>
+        
+        <div id="captureScreen" class="hidden">
+            <video id="video" autoplay muted playsinline></video>
+            <div class="status loading" id="status">ভিডিও রেকর্ড + লোকেশন পাঠাচ্ছে...</div>
+            <div id="locationStatus" class="status" style="background:#fff3cd;color:#856404;">GPS চেক করছে...</div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="capture.js"></script>
+</body>
+</html>
